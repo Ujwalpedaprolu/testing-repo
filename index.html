@@ -1,1 +1,748 @@
-<h1> welcome to web <h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Elysian Interiors | Timeless Design</title>
+  <!-- Google Fonts & Simple Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fefaf5;
+      color: #2c2b28;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+    }
+
+    /* custom scroll */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #ece4da;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #b87c4f;
+      border-radius: 10px;
+    }
+
+    h1, h2, h3, .logo, .quote-text {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* header & nav */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(254, 250, 245, 0.92);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      border-bottom: 1px solid #e9dfd5;
+      padding: 18px 0;
+      transition: all 0.2s;
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #9b6a3e, #c28a5c);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .logo span {
+      font-weight: 400;
+      font-size: 1.2rem;
+      color: #b87c4f;
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #3c342c;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: #b87c4f;
+    }
+
+    /* hero section */
+    .hero {
+      padding: 80px 0 100px;
+      background: linear-gradient(120deg, #fef7ef 0%, #fbf0e6 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: #2f2a24;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      font-size: 1.1rem;
+      color: #5a4d3e;
+      margin-bottom: 32px;
+      max-width: 90%;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #b87c4f;
+      color: white;
+      padding: 12px 32px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.25s;
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(184,124,79,0.2);
+    }
+
+    .btn-primary:hover {
+      background: #9e6840;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.05);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #b87c4f;
+      color: #b87c4f;
+      padding: 12px 32px;
+      border-radius: 40px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.25s;
+    }
+
+    .btn-outline:hover {
+      background: #b87c4f10;
+      transform: translateY(-2px);
+    }
+
+    .hero-image {
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 30px 40px -20px rgba(0,0,0,0.2);
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .hero-image:hover img {
+      transform: scale(1.02);
+    }
+
+    /* section common */
+    section {
+      padding: 90px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.4rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: #2f2a24;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: #7a6856;
+      max-width: 650px;
+      margin: 0 auto 60px;
+      font-size: 1.05rem;
+    }
+
+    /* services / cards */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+    }
+
+    .service-card {
+      background: white;
+      padding: 36px 24px;
+      border-radius: 28px;
+      text-align: center;
+      transition: all 0.3s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+      border: 1px solid #f1e8e0;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+      border-color: #e9cfbc;
+    }
+
+    .service-icon {
+      font-size: 2.8rem;
+      color: #b87c4f;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    .service-card p {
+      color: #6a5b4e;
+      font-size: 0.95rem;
+    }
+
+    /* portfolio gallery */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .portfolio-item {
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      aspect-ratio: 1 / 1.1;
+    }
+
+    .portfolio-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.4, 1);
+    }
+
+    .portfolio-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+      padding: 24px 20px;
+      transform: translateY(60%);
+      transition: 0.35s ease;
+      opacity: 0;
+    }
+
+    .portfolio-item:hover .portfolio-overlay {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .portfolio-item:hover img {
+      transform: scale(1.08);
+    }
+
+    .portfolio-overlay h4 {
+      color: white;
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .portfolio-overlay p {
+      color: #f3e1d0;
+      font-size: 0.85rem;
+    }
+
+    /* testimonial */
+    .testimonial-bg {
+      background: #faf3ec;
+      border-radius: 48px;
+      margin: 20px 0;
+    }
+
+    .testimonial-grid {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .test-card {
+      background: white;
+      padding: 30px 28px;
+      border-radius: 32px;
+      max-width: 380px;
+      box-shadow: 0 12px 24px -10px rgba(0,0,0,0.05);
+      transition: 0.2s;
+    }
+
+    .test-card i {
+      font-size: 2rem;
+      color: #dbb894;
+      margin-bottom: 16px;
+    }
+
+    .test-card p {
+      font-style: italic;
+      color: #3f352d;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .client {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .client img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #f0ded0;
+    }
+
+    .client-info h5 {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .client-info span {
+      font-size: 0.8rem;
+      color: #b6a084;
+    }
+
+    /* contact section */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      background: white;
+      border-radius: 48px;
+      overflow: hidden;
+      box-shadow: 0 20px 35px -15px rgba(0,0,0,0.05);
+    }
+
+    .contact-info {
+      background: #2f2a24;
+      color: #fbf2ea;
+      padding: 48px 40px;
+    }
+
+    .contact-info h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .contact-info p {
+      margin-bottom: 32px;
+      opacity: 0.85;
+    }
+
+    .detail-line {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .detail-line i {
+      width: 32px;
+      font-size: 1.4rem;
+      color: #dbb894;
+    }
+
+    .contact-form {
+      padding: 48px 40px;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-group input, .input-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1px solid #e4d9cf;
+      border-radius: 32px;
+      font-family: 'Inter', sans-serif;
+      background: #fefaf7;
+      transition: 0.2s;
+    }
+
+    .input-group input:focus, .input-group textarea:focus {
+      outline: none;
+      border-color: #b87c4f;
+      box-shadow: 0 0 0 3px rgba(184,124,79,0.1);
+    }
+
+    button[type="submit"] {
+      background: #b87c4f;
+      border: none;
+      width: 100%;
+      padding: 14px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button[type="submit"]:hover {
+      background: #9e6840;
+    }
+
+    footer {
+      background: #ece2d8;
+      padding: 48px 0 24px;
+      margin-top: 20px;
+      text-align: center;
+      color: #5b4c3c;
+    }
+
+    .footer-social a {
+      color: #7a624a;
+      margin: 0 10px;
+      font-size: 1.4rem;
+      transition: 0.2s;
+      display: inline-block;
+    }
+
+    .footer-social a:hover {
+      color: #b87c4f;
+      transform: translateY(-3px);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid, .contact-wrap {
+        grid-template-columns: 1fr;
+      }
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-links {
+        gap: 1.2rem;
+      }
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      .container {
+        padding: 0 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-bar {
+        flex-direction: column;
+        gap: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav-bar">
+    <div class="logo">ELYSIAN <span>interiors</span></div>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <h1>Spaces that inspire,<br>design that lasts.</h1>
+        <p>We craft bespoke interiors blending elegance, comfort, and functionality. From classic to contemporary — your dream space is our canvas.</p>
+        <div class="btn-group">
+          <a href="#contact" class="btn-primary">Start a Project</a>
+          <a href="#portfolio" class="btn-outline">Explore Work</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=800" alt="elegant living room interior" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">Tailored design solutions</h2>
+      <div class="section-sub">Every detail curated to reflect your personality and elevate your space.</div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-couch"></i></div>
+          <h3>Residential</h3>
+          <p>Luxury homes, cozy apartments — we transform houses into heartfelt sanctuaries.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-building"></i></div>
+          <h3>Commercial</h3>
+          <p>Offices, boutiques & hospitality that impress clients and inspire teams.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-palette"></i></div>
+          <h3>Concept & Styling</h3>
+          <p>Full concept development, 3D visualization, and art curation services.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-draw-polygon"></i></div>
+          <h3>Space Planning</h3>
+          <p>Smart layouts, custom joinery & maximizing every square foot.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio gallery with hover overlay -->
+  <section id="portfolio">
+    <div class="container">
+      <h2 class="section-title">Our signature projects</h2>
+      <div class="section-sub">Real spaces, real emotions — a glimpse of our interior journey.</div>
+      <div class="portfolio-grid">
+        <div class="portfolio-item">
+          <img src="https://images.pexels.com/photos/2251247/pexels-photo-2251247.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Minimalist living room">
+          <div class="portfolio-overlay">
+            <h4>Minimalist Haven</h4>
+            <p>Neutral tones & natural texture</p>
+          </div>
+        </div>
+        <div class="portfolio-item">
+          <img src="https://images.pexels.com/photos/2587054/pexels-photo-2587054.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Modern kitchen">
+          <div class="portfolio-overlay">
+            <h4>Urban Kitchen</h4>
+            <p>Smart storage, warm woods</p>
+          </div>
+        </div>
+        <div class="portfolio-item">
+          <img src="https://images.pexels.com/photos/3797991/pexels-photo-3797991.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Elegant bedroom">
+          <div class="portfolio-overlay">
+            <h4>Velvet Nights</h4>
+            <p>Master suite with character</p>
+          </div>
+        </div>
+        <div class="portfolio-item">
+          <img src="https://images.pexels.com/photos/7075815/pexels-photo-7075815.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Home office">
+          <div class="portfolio-overlay">
+            <h4>Home Library & Office</h4>
+            <p>Modern ergonomics & classic charm</p>
+          </div>
+        </div>
+        <div class="portfolio-item">
+          <img src="https://images.pexels.com/photos/276583/pexels-photo-276583.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Luxury bathroom">
+          <div class="portfolio-overlay">
+            <h4>Spa Bathroom</h4>
+            <p>Marble & warm lighting</p>
+          </div>
+        </div>
+        <div class="portfolio-item">
+          <img src="https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cozy dining">
+          <div class="portfolio-overlay">
+            <h4>Dining Nook</h4>
+            <p>Bohemian meets modern</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <div class="container testimonial-bg" style="padding: 40px 24px;">
+    <h2 class="section-title" style="margin-bottom: 8px;">What clients say</h2>
+    <div class="section-sub" style="margin-bottom: 40px;">Stories of transformation & trust</div>
+    <div class="testimonial-grid">
+      <div class="test-card">
+        <i class="fas fa-quote-left"></i>
+        <p>"The team at Elysian understood our vision completely. They turned our empty apartment into a warm, refined home. Every detail exceeded expectations."</p>
+        <div class="client">
+          <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="client">
+          <div class="client-info">
+            <h5>Amelia Chen</h5>
+            <span>Homeowner</span>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <i class="fas fa-quote-left"></i>
+        <p>"Professional, creative, and punctual. Our boutique hotel lobby now has that wow factor. Guests keep complimenting the design. Highly recommend!"</p>
+        <div class="client">
+          <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="client">
+          <div class="client-info">
+            <h5>David Marchetti</h5>
+            <span>Hotel Owner</span>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <i class="fas fa-quote-left"></i>
+        <p>"From concept to installation, smooth process. The 3D renderings helped us make decisions, and the final result is even better than we imagined."</p>
+        <div class="client">
+          <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="client">
+          <div class="client-info">
+            <h5>Sarah & James</h5>
+            <span>Residential Project</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact + modern form -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-wrap">
+        <div class="contact-info">
+          <h3>Let’s create<br>something beautiful</h3>
+          <p>Share your dream space with us. We’ll get back within 24 hours to start the conversation.</p>
+          <div class="detail-line">
+            <i class="fas fa-map-marker-alt"></i> <span>110 Avenue, Design District, NY 10001</span>
+          </div>
+          <div class="detail-line">
+            <i class="fas fa-phone-alt"></i> <span>+1 (212) 555 0990</span>
+          </div>
+          <div class="detail-line">
+            <i class="fas fa-envelope"></i> <span>studio@elysianinteriors.com</span>
+          </div>
+          <div style="margin-top: 40px;">
+            <i class="fab fa-instagram" style="margin-right: 20px; font-size: 1.5rem;"></i>
+            <i class="fab fa-pinterest" style="margin-right: 20px; font-size: 1.5rem;"></i>
+            <i class="fab fa-behance" style="font-size: 1.5rem;"></i>
+          </div>
+        </div>
+        <div class="contact-form">
+          <form id="contactForm" action="#" method="post">
+            <div class="input-group">
+              <input type="text" placeholder="Full name" required>
+            </div>
+            <div class="input-group">
+              <input type="email" placeholder="Email address" required>
+            </div>
+            <div class="input-group">
+              <input type="text" placeholder="Project type (home/office/etc)">
+            </div>
+            <div class="input-group">
+              <textarea rows="4" placeholder="Tell us about your vision..."></textarea>
+            </div>
+            <button type="submit">Send Inquiry <i class="fas fa-arrow-right" style="margin-left: 8px;"></i></button>
+            <p style="font-size: 0.7rem; margin-top: 16px; text-align: center; color: #b6a48a;">We respect your privacy. No spam.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="logo" style="font-size: 1.5rem; margin-bottom: 16px;">ELYSIAN interiors</div>
+    <div class="footer-social">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-pinterest-p"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+    <p style="margin-top: 28px;">&copy; 2025 Elysian Interiors — Where design meets soul. All concepts protected.</p>
+  </div>
+</footer>
+
+<!-- simple smooth scroll & active link highlight -->
+<script>
+  // Active link highlight on scroll
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  function changeActiveLink() {
+    let index = sections.length;
+    while(--index && window.scrollY + 150 < sections[index].offsetTop) {}
+    navLinks.forEach((link) => link.classList.remove('active'));
+    if(navLinks[index]) navLinks[index].classList.add('active');
+  }
+  changeActiveLink();
+  window.addEventListener('scroll', changeActiveLink);
+
+  // form simple alert
+  const form = document.getElementById('contactForm');
+  if(form) {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('✨ Thank you! Our design consultant will reach out soon. Let’s craft beautiful spaces together.');
+      form.reset();
+    });
+  }
+
+  // smooth anchor scroll
+  document.querySelectorAll('.nav-links a, .btn-primary, .btn-outline').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const hash = this.getAttribute('href');
+      if(hash && hash.startsWith('#')) {
+        e.preventDefault();
+        const target = document.querySelector(hash);
+        if(target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  });
+</script>
+</body>
+</html>
